@@ -1,0 +1,62 @@
+[
+  {
+    "idSolicitud": 1,
+    "fecha_solicitud": "2024-05-15",
+    "estado_soli": "Aprobada",
+    "unidad_ejecutora": "Hospital Central",
+    "departamento": "Cardiología",
+    "puesto": "Médico Residente",
+    "tipo_plaza": "011 - Permanente",
+    "vacantes_abiertas": 1
+  },
+  {
+    "idSolicitud": 2,
+    "fecha_solicitud": "2024-05-16",
+    "estado_soli": "Pendiente",
+    "unidad_ejecutora": "Clínica Periférica Norte",
+    "departamento": "Administración",
+    "puesto": "Asistente Contable",
+    "tipo_plaza": "029 - Temporal",
+    "vacantes_abiertas": 1
+  },
+  {
+    "idSolicitud": 3,
+    "fecha_solicitud": "2024-05-17",
+    "estado_soli": "Rechazada",
+    "unidad_ejecutora": "Hospital Central",
+    "departamento": "Sistemas",
+    "puesto": "Analista de TI",
+    "tipo_plaza": "011 - Permanente",
+    "vacantes_abiertas": 1
+  },
+  {
+    "idSolicitud": 4,
+    "fecha_solicitud": "2024-05-20",
+    "estado_soli": "Aprobada",
+    "unidad_ejecutora": "Hospital Central",
+    "departamento": "Cardiología",
+    "puesto": "Enfermero Jefe",
+    "tipo_plaza": "011 - Permanente",
+    "vacantes_abiertas": 2
+  },
+  {
+    "idSolicitud": 5,
+    "fecha_solicitud": "2024-05-21",
+    "estado_soli": "Aprobada",
+    "unidad_ejecutora": "Clínica Periférica Sur",
+    "departamento": "Recursos Humanos",
+    "puesto": "Gestor de Nóminas",
+    "tipo_plaza": "029 - Temporal",
+    "vacantes_abiertas": 1
+  },
+  {
+    "idSolicitud": 6,
+    "fecha_solicitud": "2024-05-21",
+    "estado_soli": "Pendiente",
+    "unidad_ejecutora": "Hospital Central",
+    "departamento": "Recursos Humanos",
+    "puesto": "Gestor de Nóminas",
+    "tipo_plaza": "011 - Permanente",
+    "vacantes_abiertas": 1
+  }
+]

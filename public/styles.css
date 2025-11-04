@@ -1,0 +1,566 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente más moderna */
+    margin: 0;
+    padding: 0;
+    background: #f4f6f9;
+    color: #333; /* Color de texto base más oscuro y legible */
+}
+
+/* Color principal del hospital - Un azul limpio y médico */
+:root {
+    --color-primario: #000000; 
+    --color-secundario: #6c757d;
+    --color-acento: #1e8b84; /* El color que ya tenías para el header */
+}
+
+h1, h2, h3, h4 {
+    color: var(--color-primario); /* Títulos en el color principal */
+    font-weight: 600; /* Un poco más de peso */
+    border-bottom: 2px solid #e9ecef; /* Separador sutil */
+    padding-bottom: 5px;
+    margin-top: 20px;
+}
+
+section {
+    padding: 30px; /* Más espacio para que respire */
+    margin: 15px auto;
+    background: white;
+    border-radius: 12px; /* Más redondeado */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05); /* Sombra elegante */
+}
+
+header {
+    background: var(--color-acento);
+    color: rgb(0, 0, 0);
+    padding: 40px 15px;
+    text-align: center;
+    /* CRUCIAL: Necesario para que el logo posicionado absolutamente funcione */
+    position: relative; 
+    /* Añade una sombra sutil al encabezado */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    /* CAMBIO CLAVE: Usamos Flexbox para controlar los ítems de la lista */
+    display: flex; 
+    justify-content: center; /* Centra todos los elementos de la navegación */
+    align-items: center; /* Centra los elementos verticalmente (útil para el logo) */
+}
+
+nav ul li {
+    /* CAMBIO CLAVE: Cambiamos a inline-block para que Flexbox lo maneje mejor */
+    display: inline-block; 
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    padding: 8px 15px; /* Espacio para que parezca un botón */
+    border: 2px solid transparent; /* Marco invisible inicialmente */
+    border-radius: 6px;
+    transition: all 0.3s ease; /* Transición suave para el hover */
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    color: var(--color-primario); /* Color principal al pasar el ratón */
+    background-color: #ffffff; /* Fondo blanco */
+    border: 2px solid var(--color-primario); /* EL MARCO SOLICITADO */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.filtros {
+    margin-bottom: 20px;
+}
+
+canvas {
+    margin: 20px 0;
+    max-width: 100%;
+}
+/* --- Diseño del Contenedor del Dashboard --- */
+.dashboard-container {
+    display: grid;
+    /* Reducimos el ancho de los filtros para darle más espacio al contenido */
+    grid-template-columns: 200px 1fr; 
+    gap: 25px;
+    padding: 20px 0; /* Quitamos padding lateral para que el section lo maneje */
+}
+
+/* --- Estilo para la barra lateral de Filtros (Controls Area) --- */
+.controls-area {
+    background-color: #ffffff; /* Fondo blanco más limpio */
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid var(--color-primario); /* Borde de color principal */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Sombra más pronunciada */
+}
+
+.controls-area h3 {
+    color: var(--color-secundario);
+    font-size: 1.2em;
+    border-bottom: 2px solid #f0f0f0;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+
+/* --- Estilo de las Tarjetas de Gráficos y KPI --- */
+.charts-area {
+    display: grid;
+    /* Asegura que todos los elementos (KPIs y Gráficos) se muestren bien */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 25px;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(67, 117, 104, 0.306); /* Sombra más fuerte y profesional */
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px); /* Efecto sutil al pasar el ratón */
+}
+
+.card h4 {
+    color: #333333;
+    font-size: 1.15em;
+    margin-bottom: 15px;
+    border-bottom: none; /* Quitamos la línea de los títulos de tarjeta */
+    padding-bottom: 0;
+}
+
+.filter-group label {
+    display: block;
+    font-weight: bold;
+    color: var(--color-secundario);
+    margin-bottom: 5px;
+}
+
+.filter-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    background-color: #ffffff;
+    appearance: none; /* Elimina el estilo nativo de Windows/Mac */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    font-size: 1em;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.filter-group select:focus {
+    border-color: var(--color-primario);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(128, 183, 242, 0.25);
+}
+
+.kpi-item {
+    text-align: center;
+    justify-content: center;
+    background-color: var(--color-primario); /* Fondo con el color principal */
+    color: white; /* Texto blanco */
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.kpi-item h4 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+#kpi-tth {
+    font-size: 4em; /* Más grande */
+    font-weight: 800; /* Más grueso */
+    color: white; /* Color blanco para contraste */
+    line-height: 1;
+}
+
+/* --- Estilos para la sección de Inicio Lado a Lado (Texto + Imagen) --- */
+
+.intro-content {
+    display: flex; 
+    justify-content: space-between; 
+    /* CAMBIO CLAVE: Alinea verticalmente los elementos al CENTRO */
+    align-items: center; 
+    gap: 30px; 
+    margin-top: 20px;
+}
+
+.intro-text {
+    /* Permite que el texto ocupe más espacio (ej. 60% del ancho) */
+    flex: 3; 
+}
+
+.intro-image {
+    /* Permite que la imagen ocupe menos espacio (ej. 40% del ancho) */
+    flex: 2; 
+    text-align: right; /* Alinea la imagen a la derecha del contenedor */
+}
+
+.intro-image img {
+    /* Asegura que la imagen no se desborde */
+    max-width: 100%; 
+    height: auto; 
+    border-radius: 10px; /* Borde redondeado para un aspecto profesional */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Sombra para que destaque */
+}
+
+/* Media Query: Diseño adaptable para móviles */
+@media (max-width: 768px) {
+    .intro-content {
+        /* En pantallas pequeñas, volvemos a la disposición vertical (imagen debajo del texto) */
+        flex-direction: column;
+    }
+    
+    .intro-image {
+        /* Centramos la imagen en el móvil */
+        text-align: center;
+        margin-top: 20px;
+    }
+}
+
+/* --- Estilos para la Nueva Sección de Servicios (Tarjetas) --- */
+
+.servicios-grid {
+    display: grid;
+    /* Divide la sección en 2 columnas en escritorios grandes */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 25px; /* Espacio entre las tarjetas */
+    margin-top: 20px;
+}
+
+.servicio-card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    /* Marco Inicial Sutil: */
+    border: 2px solid #e9ecef; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease; /* Para una animación fluida */
+}
+
+.servicio-card:hover {
+    /* Efecto Hover: Resalta el marco con el color primario */
+    border-color: var(--color-primario); 
+    transform: translateY(-5px); /* Pequeño levantamiento */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.servicio-card h3 {
+    color: #0056b3; /* Un tono de azul más oscuro para los títulos de tarjeta */
+    border-bottom: 1px solid #dee2e6; /* Separador ligero bajo el título */
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.servicio-card p {
+    font-size: 0.95em;
+    line-height: 1.5;
+    color: #555;
+}
+
+.servicio-card .detalle {
+    font-style: italic;
+    color: var(--color-secundario);
+    margin-top: 10px;
+}
+
+/* Media Query para asegurar que en móvil se vean como una sola columna */
+@media (max-width: 600px) {
+    .servicios-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Estilos para la Sección de Contacto --- */
+#contacto .contacto-intro {
+    text-align: center;
+    max-width: 600px;
+    margin: 10px auto 30px;
+    color: #555;
+}
+
+.contacto-detalle {
+    display: flex;
+    /* Distribuye los elementos en el espacio disponible */
+    justify-content: space-around; 
+    /* Permite que los elementos se envuelvan si la pantalla es pequeña */
+    flex-wrap: wrap; 
+    gap: 20px;
+    text-align: center;
+}
+
+.info-item {
+    background-color: #f8f9fa; /* Fondo gris claro */
+    padding: 20px;
+    border-radius: 8px;
+    flex-basis: 30%; /* Ocupa cerca de 30% del ancho, permitiendo 3 por fila */
+    min-width: 250px; /* Ancho mínimo para que se vean bien */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #dee2e6;
+    transition: all 0.3s ease;
+}
+
+.info-item:hover {
+    background-color: #e9ecef;
+    border-color: var(--color-primario);
+}
+
+.info-item h3 {
+    color: var(--color-primario);
+    font-size: 1.1em;
+    margin-top: 0;
+    margin-bottom: 10px;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.info-item p {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #333;
+}
+
+/* --- Estilos para el Footer --- */
+footer {
+    background: #343a40; /* Gris oscuro para profesionalismo */
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 15px;
+    margin-top: 40px;
+    border-top: 5px solid var(--color-primario);
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9em;
+    color: #ced4da;
+}
+
+/* --- Estilos para Misión, Visión y Valores (MVV) --- */
+
+#mision-vision {
+    background-color: #f0fffa; /* Fondo ligeramente azul */
+}
+
+.mvv-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.mvv-card {
+    background: #ffffff;
+    padding: 25px;
+    border-left: 5px solid var(--color-primario); /* Barra de color principal */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    flex-basis: 45%; /* Dos columnas */
+    min-width: 300px;
+    border-radius: 8px;
+}
+
+.mvv-card h3 {
+    color: var(--color-primario);
+    font-size: 1.4em;
+    margin-top: 0;
+}
+
+.mvv-valores h3 {
+    color: #343a40;
+    font-size: 1.5em;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.mvv-valores ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.mvv-valores li {
+    background: #eaf6ff;
+    margin-bottom: 10px;
+    padding: 10px 15px;
+    border-radius: 5px;
+    border-left: 4px solid var(--color-secundario);
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------------- */
+/* --- SOLUCIÓN FINAL: TÍTULO CENTRADO y LOGO a la DERECHA --- */
+/* ---------------------------------------------------------------------- */
+
+/* Contenedor que solo sirve para agrupar el h1 y mantener la navegación debajo */
+.header-title-row {
+    text-align: center; /* Centra el h1 de forma natural */
+    margin-bottom: 10px; /* Espacio entre el título/logo y la navegación */
+}
+
+/* El título principal: centrado por el contenedor */
+.header-title-row h1 {
+    /* Desactiva estilos de h1 que interfieren con la alineación */
+    margin: 0; 
+    border-bottom: none;
+    padding-bottom: 0;
+    font-size: 1.8em; 
+    /* Le quitamos el float y flex-grow: 1 */
+    display: inline-block; 
+}
+
+/* Logo a la derecha: Usamos posicionamiento absoluto para que no afecte el centrado del h1 */
+.logo-header-right-side {
+    height: 210px; /* Define un tamaño adecuado para el logo */
+    width: auto;
+    
+    /* CRUCIAL: Lo posicionamos respecto al header */
+    position: absolute;
+    top: 50%; /* Lo mueve a la mitad del header */
+    right: 30px; /* Lo mueve a 30px del borde derecho */
+    /* Lo ajusta para que el centro vertical de la imagen esté en el 50% del header */
+    transform: translateY(-50%); 
+}
+
+/* Aseguramos que la navegación esté centrada (aunque ya lo está por defecto) */
+header nav {
+    text-align: center; 
+}
+
+/* ---------------------------------------------------------------------- */
+/* --- ESTILOS PARA EL PANEL PRINCIPAL (DASHBOARD) --- */
+/* ---------------------------------------------------------------------- */
+
+/* Estilos para el contenedor de la cuadrícula de módulos */
+.dashboard-grid {
+    display: grid;
+    /* Crea 3 columnas de igual tamaño. Ajusta a 2 si prefieres un diseño más vertical. */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 25px;
+    margin-top: 30px;
+}
+
+/* Estilos para cada tarjeta/enlace de módulo */
+.dashboard-card {
+    display: block;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    text-decoration: none; /* Quita el subrayado del enlace */
+    color: var(--color-primario); /* Color de texto estándar */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-left: 5px solid transparent; /* Para el color de acento de la izquierda */
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px); /* Efecto 3D al pasar el mouse */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.dashboard-card h3 {
+    /* Quita el separador de los títulos en las tarjetas */
+    border-bottom: none; 
+    margin-top: 0;
+    padding-bottom: 0;
+    font-size: 1.4em;
+}
+
+/* Estilos de color para cada tipo de dashboard (barra lateral izquierda) */
+.dashboard-card.empleados { border-left-color: #007bff; }
+.dashboard-card.reclutamiento { border-left-color: #28a745; }
+.dashboard-card.nominas { border-left-color: #dc3545; }
+.dashboard-card.desempeno { border-left-color: #ffc107; }
+.dashboard-card.capacitacion { border-left-color: #6f42c1; }
+.dashboard-card.reportes { border-left-color: #17a2b8; }
+.dashboard-card.asistencia { border-left-color: #ff8c00; }  /* Naranja */
+.dashboard-card.documentos { border-left-color: #708090; } /* Gris pizarra */
+
+/* --- Estilos para la nueva sección de Responsables --- */
+
+/* Contenedor principal para organizar todos los grupos de departamentos */
+.departamentos-responsables {
+    /* Diseño de cuadrícula para los departamentos (grupos) */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); 
+    gap: 30px; /* Espacio entre los grupos de departamentos */
+    margin-top: 20px;
+}
+
+/* Estilos para cada grupo de departamento */
+.departamento-group {
+    background-color: #f8f9fa; /* Fondo ligero para separar visualmente */
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.departamento-group h3 {
+    color: var(--color-primario);
+    font-size: 1.3em;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 2px dashed #ced4da; /* Separador sutil */
+    padding-bottom: 10px;
+}
+
+/* Contenedor de cuadrícula para los responsables dentro de CADA departamento */
+.responsables-grid {
+    display: flex; /* Usamos flex para una fila horizontal y centrada */
+    justify-content: center; /* Centra las tarjetas horizontalmente */
+    flex-wrap: wrap; /* Permite que salten de línea si es necesario */
+    gap: 20px;
+}
+
+/* Estilos para la tarjeta individual de cada responsable */
+.responsable-card {
+    text-align: center;
+    max-width: 120px; /* Ancho máximo para la tarjeta */
+}
+
+/* El estilo CRUCIAL para la foto circular */
+.responsable-foto {
+    width: 100px; /* Tamaño de la foto */
+    height: 100px; /* Altura igual al ancho para un círculo perfecto */
+    object-fit: cover; /* Asegura que la imagen cubra el área sin distorsionarse */
+    border-radius: 50%; /* ¡Esto crea la forma circular! */
+    border: 4px solid var(--color-primario); /* Borde con el color principal */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); /* Sombra para que destaque */
+    margin-bottom: 10px;
+    transition: transform 0.3s;
+}
+
+.responsable-foto:hover {
+    transform: scale(1.05); /* Efecto de zoom sutil al pasar el ratón */
+    border-color: #007bff; /* Un color de acento al hacer hover */
+}
+
+.responsable-nombre {
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #555;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* Media Query para pantallas más pequeñas */
+@media (max-width: 992px) {
+    .departamentos-responsables {
+        /* En pantallas más pequeñas, una sola columna */
+        grid-template-columns: 1fr;
+    }
+}

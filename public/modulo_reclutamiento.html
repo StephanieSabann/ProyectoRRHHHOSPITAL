@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Reclutamiento y Selección</title>
+    <link rel="stylesheet" href="styles.css"> 
+    
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    
+    <style>
+        /* Estilos específicos para este dashboard */
+        :root {
+            /* Colores de tu styles.css para usar en JavaScript */
+            --color-primario: #000000; 
+            --color-secundario: #6c757d;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .kpi-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border-top: 5px solid var(--color-acento); 
+        }
+        .kpi-card h4 {
+            font-size: 1em;
+            color: var(--color-secundario);
+            margin: 0 0 10px 0;
+            border-bottom: none;
+        }
+        .kpi-card p {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--color-primario);
+            margin: 0;
+        }
+        .filter-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            background: #f0f3f6;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 200px;
+        }
+        .filter-group label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--color-primario);
+        }
+        .filter-group select {
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .chart-container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        /* 🆕 NUEVO: Define el tamaño de los contenedores de Google Charts */
+        .google-chart {
+            width: 100%;
+            height: 300px; /* Altura fija para visualización */
+        }
+
+        @media (max-width: 768px) {
+            .chart-grid {
+                grid-template-columns: 1fr; /* Una columna en móvil */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-title-row">
+            <h1>Portal de Recursos Humanos</h1>
+            <img src="img/logo-hospital.png" alt="Logo Hospital" class="logo-header-right-side">
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="dashboard.html">🏠 Dashboard Principal</a></li>
+                <li><a href="#" class="btn-login">🚪 Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>📊 Dashboard: Reclutamiento y Selección</h2>
+            
+            <div class="filter-area">
+                <h3>Filtros de Datos</h3>
+                
+                <div class="filter-group">
+                    <label for="filtro-unidad">Unidad Ejecutora:</label>
+                    <select id="filtro-unidad" onchange="applyFilters()">
+                        <option value="all">Todas</option>
+                        </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filtro-departamento">Departamento:</label>
+                    <select id="filtro-departamento" onchange="applyFilters()">
+                        <option value="all">Todos</option>
+                        </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filtro-estado">Estado de Solicitud:</label>
+                    <select id="filtro-estado" onchange="applyFilters()">
+                        <option value="all">Todos</option>
+                        </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filtro-renglon">Renglón Presupuestario:</label>
+                    <select id="filtro-renglon" onchange="applyFilters()">
+                        <option value="all">Todos</option>
+                        </select>
+                </div>
+
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <h4>Total de Solicitudes</h4>
+                    <p id="kpi-total-solicitudes">0</p>
+                </div>
+                <div class="kpi-card">
+                    <h4>Vacantes Abiertas</h4>
+                    <p id="kpi-vacantes-abiertas">0</p>
+                </div>
+                <div class="kpi-card">
+                    <h4>Solicitudes Aprobadas (%)</h4>
+                    <p id="kpi-tasa-aprobacion">0%</p>
+                </div>
+                <div class="kpi-card">
+                    <h4>Candidatos en Proceso</h4>
+                    <p id="kpi-candidatos-proceso">0</p>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="chart-container">
+                    <h3>Solicitudes por Departamento</h3>
+                    <div id="chart-departamentos" class="google-chart"></div> 
+                </div>
+                <div class="chart-container">
+                    <h3>Distribución por Tipo de Plaza</h3>
+                    <div id="chart-plazas" class="google-chart"></div> 
+                </div>
+            </div>
+
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2010 Hospital - Recursos Humanos</p>
+    </footer>
+
+    <script src="reclutamiento_dashboard.js"></script>
+</body>
+</html>
